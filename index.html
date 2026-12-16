@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личная кулинарная книга с рецептами">
+  <title>Кулинарная книга</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./dist/main.js"></script>
+</head>
+
+<body>
+  <header class="page-header">
+    <div class="header-content">
+      <p class="eyebrow">ВАША КОЛЛЕКЦИЯ ВКУСОВ</p>
+      <h1>Кулинарная книга</h1>
+      <p>Собирайте любимые рецепты и находите идеи на каждый день.</p>
+    </div>
+    <div class="header-mark" aria-hidden="true">✳</div>
+  </header>
+
+<section id="auth-section" class="panel auth-panel">
+  <h2>Вход в кулинарную книгу</h2>
+  <div class="auth-tabs">
+    <button id="show-login" class="button button-quiet" type="button">Войти</button>
+    <button id="show-register" class="button button-quiet" type="button">Регистрация</button>
+  </div>
+
+  <form id="login-form" class="form-grid">
+    <div class="field field-wide">
+      <label for="login-email">Электронная почта</label>
+      <input id="login-email" name="email" type="email" required autocomplete="email">
+    </div>
+    <div class="field field-wide">
+      <label for="login-password">Пароль</label>
+      <input id="login-password" name="password" type="password" required autocomplete="current-password">
+    </div>
+    <div class="field field-wide form-actions">
+      <button class="button button-primary" type="submit">Войти</button>
+      <p id="login-message" class="form-message" role="status"></p>
+    </div>
+  </form>
+
+  <form id="register-form" class="form-grid" hidden>
+    <div class="field field-wide">
+      <label for="register-name">Имя</label>
+      <input id="register-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name">
+    </div>
+    <div class="field field-wide">
+      <label for="register-email">Электронная почта</label>
+      <input id="register-email" name="email" type="email" required autocomplete="email">
+    </div>
+    <div class="field field-wide">
+      <label for="register-password">Пароль (не менее 8 символов)</label>
+      <input id="register-password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+    </div>
+    <div class="field field-wide form-actions">
+      <button class="button button-primary" type="submit">Создать аккаунт</button>
+      <p id="register-message" class="form-message" role="status"></p>
+    </div>
+  </form>
+</section>
+
+
+<section id="user-bar" class="panel user-bar" hidden>
+  <span id="current-user"></span>
+  <button id="logout-button" type="button">Выйти</button>
+</section>
+
+
+
+  <main id="app-content" hidden>
+    
+    <section class="panel" aria-labelledby="filters-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ПОИСК И НАВИГАЦИЯ</p>
+          <h2 id="filters-title">Найти рецепт</h2>
+        </div>
+        <button id="clear-filters" class="button button-quiet" type="button">Сбросить фильтры</button>
+      </div>
+      <div class="filters-grid">
+        <div class="field field-wide">
+          <label for="search">Название рецепта</label>
+          <input id="search" type="search" placeholder="Например, сырники">
+        </div>
+        <div class="field">
+          <label for="category-filter">Категория</label>
+          <select id="category-filter">
+            <option value="Все">Все категории</option>
+            <option value="Завтрак">Завтрак</option>
+            <option value="Обед">Обед</option>
+            <option value="Ужин">Ужин</option>
+            <option value="Десерт">Десерт</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort-key">Сортировать по</label>
+          <select id="sort-key">
+            <option value="title">Названию</option>
+            <option value="servings">Количеству порций</option>
+            <option value="cookingTime">Времени приготовления</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort-direction">Порядок</label>
+          <select id="sort-direction">
+            <option value="asc">По возрастанию</option>
+            <option value="desc">По убыванию</option>
+          </select>
+        </div>
+      </div>
+      <label class="check-line"><input id="favorites-only" type="checkbox"> Только избранное</label>
+      <p id="results-count" class="results-count" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="add-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">СОХРАНИТЕ СВОЮ ИДЕЮ</p>
+          <h2 id="add-title">Добавить рецепт</h2>
+        </div>
+      </div>
+      <form id="recipe-form" class="form-grid">
+        <div class="field field-wide"><label for="recipe-title">Название</label><input id="recipe-title" name="title"
+            required maxlength="80" placeholder="Название блюда"></div>
+        <div class="field"><label for="recipe-category">Категория</label>
+          <select id="recipe-category" name="category" required>
+            <option value="Завтрак">Завтрак</option>
+            <option value="Обед">Обед</option>
+            <option value="Ужин">Ужин</option>
+            <option value="Десерт">Десерт</option>
+          </select>
+        </div>
+        <div class="field"><label for="recipe-servings">Количество порций</label><input id="recipe-servings"
+            name="servings" type="number" min="1" max="30" value="2" required></div>
+        <div class="field"><label for="recipe-time">Время приготовления (мин.)</label><input id="recipe-time"
+            name="cookingTime" type="number" min="1" max="600" value="20" required></div>
+        <div class="field field-wide"><label for="recipe-ingredients">Ингредиенты (через запятую)</label><textarea
+            id="recipe-ingredients" name="ingredients" rows="2" required
+            placeholder="Например: творог, яйцо, мука"></textarea></div>
+        <div class="field field-wide"><label for="recipe-instructions">Приготовление</label><textarea
+            id="recipe-instructions" name="instructions" rows="3" required
+            placeholder="Опишите последовательность приготовления"></textarea></div>
+        <div class="field field-wide form-actions"><button class="button button-primary" type="submit">Сохранить
+            рецепт</button>
+          <p id="form-message" class="form-message" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section id="edit-section" class="panel" aria-labelledby="edit-title" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ИЗМЕНИТЕ СОХРАНЁННУЮ ЗАПИСЬ</p>
+          <h2 id="edit-title">Редактировать рецепт</h2>
+        </div>
+      </div>
+      <form id="edit-recipe-form" class="form-grid">
+        <input id="edit-recipe-id" type="hidden">
+        <div class="field field-wide"><label for="edit-recipe-title">Название</label><input id="edit-recipe-title"
+            required maxlength="80"></div>
+        <div class="field"><label for="edit-recipe-category">Категория</label>
+          <select id="edit-recipe-category" required>
+            <option value="Завтрак">Завтрак</option>
+            <option value="Обед">Обед</option>
+            <option value="Ужин">Ужин</option>
+            <option value="Десерт">Десерт</option>
+          </select>
+        </div>
+        <div class="field"><label for="edit-recipe-servings">Количество порций</label><input id="edit-recipe-servings"
+            type="number" min="1" max="30" required></div>
+        <div class="field"><label for="edit-recipe-time">Время приготовления (мин.)</label><input id="edit-recipe-time"
+            type="number" min="1" max="600" required></div>
+        <div class="field field-wide"><label for="edit-recipe-ingredients">Ингредиенты (через запятую)</label><textarea
+            id="edit-recipe-ingredients" rows="2" required></textarea></div>
+        <div class="field field-wide"><label for="edit-recipe-instructions">Приготовление</label><textarea
+            id="edit-recipe-instructions" rows="3" required></textarea></div>
+        <div class="field field-wide form-actions"><button class="button button-primary" type="submit">Сохранить
+            изменения</button><button id="cancel-edit" class="button button-quiet" type="button">Отмена</button>
+          <p id="edit-message" class="form-message" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="recipes-section" aria-labelledby="recipes-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ВСЁ, ЧТО ВЫ СОХРАНИЛИ</p>
+          <h2 id="recipes-title">Рецепты</h2>
+        </div><button id="retry-button" class="button button-quiet" type="button" hidden>Повторить загрузку</button>
+      </div>
+      <p id="load-message" class="load-message" role="status" aria-live="polite">Загружаем рецепты…</p>
+      <div id="recipe-list" class="recipe-grid"></div>
+      <div class="pagination" id="pagination">
+        <button type="button" id="prev-page">Назад</button>
+        <span id="page-info">Страница 1</span>
+        <button type="button" id="next-page">Вперёд</button>
+      </div>
+
+    </section>
+
+    <section>
+      <h2>Недавно просмотренные</h2>
+      <div id="recent-recipes" class="recent-recipes"></div>
+    </section>
+
+
+  </main>
+  <footer><span>Кулинарная книга</span><span>Учебный проект на TypeScript · без UI-фреймворков</span></footer>
+</body>
+
+</html>

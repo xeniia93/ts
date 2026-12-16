@@ -1,0 +1,126 @@
+{
+  "recipes": [
+    {
+      "id": "1",
+      "title": "Сырники",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "творог",
+        "яйцо",
+        "мука",
+        "сахар"
+      ],
+      "instructions": "Смешать творог с яйцом и сахаром. Добавить муку, сформировать сырники и обжарить с двух сторон.",
+      "favorite": true
+    },
+    {
+      "id": "2",
+      "title": "Овощной суп",
+      "category": "Обед",
+      "servings": 4,
+      "cookingTime": 35,
+      "ingredients": [
+        "картофель",
+        "морковь",
+        "лук",
+        "вода"
+      ],
+      "instructions": "Нарезать овощи. Залить водой и варить до готовности овощей.",
+      "favorite": false
+    },
+    {
+      "id": "3",
+      "title": "Яблочный десерт",
+      "category": "Десерт",
+      "servings": 3,
+      "cookingTime": 25,
+      "ingredients": [
+        "яблоки",
+        "корица",
+        "мёд"
+      ],
+      "instructions": "Нарезать яблоки, добавить корицу и мёд. Запечь до мягкости.",
+      "favorite": false
+    },
+    {
+      "title": "Гречневая каша",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 15,
+      "ingredients": [
+        "Гречневая крупа 200 гр",
+        "вода 400мл"
+      ],
+      "instructions": "Залейте крупу водой и поставьте на медленный огонь",
+      "favorite": false,
+      "id": "46WFAto"
+    },
+    {
+      "title": "Борщ",
+      "category": "Обед",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "Свекла",
+        "говядина",
+        "лук",
+        "морковь",
+        "соль",
+        "картошка"
+      ],
+      "instructions": "-",
+      "favorite": false,
+      "id": "Y60q6Hx"
+    },
+    {
+      "title": "ццц",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "ццц"
+      ],
+      "instructions": "цц",
+      "favorite": false,
+      "id": "o6Se-WE"
+    },
+    {
+      "title": "ццц",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "ццц"
+      ],
+      "instructions": "цц",
+      "favorite": false,
+      "id": "86UZeZi"
+    },
+    {
+      "title": "ццц",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "цц"
+      ],
+      "instructions": "цц",
+      "favorite": false,
+      "id": "6ZqbNWH"
+    },
+    {
+      "title": "ццц",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "цц"
+      ],
+      "instructions": "цц",
+      "favorite": false,
+      "id": "8sET-KK"
+    }
+  ]
+}
